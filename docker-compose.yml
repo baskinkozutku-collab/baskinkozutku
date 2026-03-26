@@ -1,0 +1,34 @@
+version: '3.9'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/src:/app/src:ro
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - UE_REMOTE_CONTROL_URL=${UE_REMOTE_CONTROL_URL:-http://host.docker.internal:30010}
+      - UE_SCRIPT_OUTPUT_DIR=/tmp/warsim_ue
+      - ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+    volumes:
+      - warsim_scripts:/tmp/warsim_ue
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  warsim_scripts:

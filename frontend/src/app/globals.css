@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #1a2010;
+  --fg: #d4c89a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'Courier New', monospace;
+  overflow: hidden;
+  height: 100vh;
+  margin: 0;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1a2010;
+}
+::-webkit-scrollbar-thumb {
+  background: #4a5e3a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6a8e5a;
+}
+
+select option {
+  background-color: #2d3a20;
+  color: #d4c89a;
+}
