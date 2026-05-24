@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Listesi — Üniversite Kütüphanesi</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'kitap/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📚 Üniversite Kütüphanesi</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'kitap_listesi' %}" class="active">Kitaplar</a></li>
+            <li><a href="{% url 'yazar_listesi' %}">Yazarlar</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Kitap Kataloğu</h1>
+        <p class="subtitle">Toplam <strong>{{ kitaplar.count }}</strong> kitap bulunmaktadır.</p>
+
+        {% if kitaplar %}
+            <div class="card-grid">
+                {% for kitap in kitaplar %}
+                <div class="card">
+                    {% if kitap.kapak_resmi %}
+                        <img src="{{ kitap.kapak_resmi.url }}" alt="{{ kitap.kitap_adi }}" class="card-img">
+                    {% else %}
+                        <div class="card-img-placeholder">📖</div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h2 class="card-title">{{ kitap.kitap_adi }}</h2>
+                        <p class="card-text">{{ kitap.aciklama|truncatewords:20 }}</p>
+                        <div class="card-meta">
+                            <span>🗓 {{ kitap.yayin_tarihi|date:"d.m.Y" }}</span>
+                            <span>📄 {{ kitap.sayfa_sayisi }} sayfa</span>
+                        </div>
+                        <a href="{% url 'kitap_detay' kitap.id %}" class="btn">Detayı Gör</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <span class="empty-icon">📭</span>
+                <p>Henüz hiç kitap eklenmemiş.</p>
+                <a href="/admin/kitap/kitap/add/" class="btn">İlk Kitabı Ekle</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Üniversite Kütüphanesi — Tüm hakları saklıdır.</p>
+    </footer>
+</body>
+</html>

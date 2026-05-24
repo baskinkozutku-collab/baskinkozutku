@@ -1,0 +1,306 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #2d3748;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+    color: white;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 0.45rem 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1200px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+}
+
+/* ===== HEADINGS ===== */
+.page-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1a365d;
+    margin-bottom: 0.4rem;
+}
+
+.subtitle {
+    color: #718096;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+/* ===== CARD GRID ===== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(43,108,176,0.18);
+}
+
+.card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-img-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #bee3f8, #90cdf4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+}
+
+.card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 1;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a365d;
+    line-height: 1.3;
+}
+
+.card-text {
+    color: #4a5568;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.card-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: #718096;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #2b6cb0, #1a365d);
+    color: #fff;
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+    transition: opacity 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+    align-self: flex-start;
+}
+
+.btn:hover { opacity: 0.88; transform: scale(1.03); }
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #2d3748;
+}
+
+.btn-secondary:hover { background: #cbd5e0; }
+
+/* ===== DETAIL PAGE ===== */
+.back-link {
+    display: inline-block;
+    color: #2b6cb0;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.back-link:hover { color: #1a365d; text-decoration: underline; }
+
+.detail-wrapper {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2.5rem;
+    background: #fff;
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.cover-img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.cover-placeholder {
+    width: 100%;
+    aspect-ratio: 2/3;
+    background: linear-gradient(135deg, #bee3f8, #90cdf4);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+}
+
+.detail-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1a365d;
+    margin-bottom: 1.2rem;
+}
+
+.info-table {
+    background: #f7fafc;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-row {
+    display: flex;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 1rem;
+}
+
+.info-row:last-child { border-bottom: none; }
+
+.info-label {
+    font-weight: 600;
+    color: #4a5568;
+    min-width: 130px;
+    font-size: 0.9rem;
+}
+
+.info-value {
+    color: #2d3748;
+    font-size: 0.9rem;
+}
+
+.detail-section h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2b6cb0;
+    margin-bottom: 0.6rem;
+}
+
+.detail-description {
+    color: #4a5568;
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.empty-icon { font-size: 4rem; display: block; margin-bottom: 1rem; }
+.empty-state p { color: #718096; margin-bottom: 1.5rem; font-size: 1.05rem; }
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #1a365d;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.85rem;
+    margin-top: auto;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 1rem;
+        gap: 0.75rem;
+    }
+
+    .nav-links { flex-wrap: wrap; justify-content: center; }
+
+    .card-grid { grid-template-columns: 1fr; }
+
+    .detail-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .action-buttons { flex-direction: column; }
+
+    .page-title { font-size: 1.5rem; }
+}

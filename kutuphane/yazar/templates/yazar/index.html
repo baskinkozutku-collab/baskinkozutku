@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazar Listesi — Üniversite Kütüphanesi</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'yazar/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📚 Üniversite Kütüphanesi</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'kitap_listesi' %}">Kitaplar</a></li>
+            <li><a href="{% url 'yazar_listesi' %}" class="active">Yazarlar</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Yazar Rehberi</h1>
+        <p class="subtitle">Toplam <strong>{{ yazarlar.count }}</strong> yazar bulunmaktadır.</p>
+
+        {% if yazarlar %}
+            <div class="card-grid">
+                {% for yazar in yazarlar %}
+                <div class="card">
+                    <div class="card-avatar">{{ yazar.ad_soyad|first }}</div>
+                    <div class="card-body">
+                        <h2 class="card-title">{{ yazar.ad_soyad }}</h2>
+                        <p class="card-text">{{ yazar.biyografi|truncatewords:20 }}</p>
+                        <div class="card-meta">
+                            <span>🌍 {{ yazar.ulke }}</span>
+                            <span>🎂 {{ yazar.dogum_tarihi|date:"d.m.Y" }}</span>
+                        </div>
+                        <a href="{% url 'yazar_detay' yazar.id %}" class="btn">Detayı Gör</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <span class="empty-icon">👤</span>
+                <p>Henüz hiç yazar eklenmemiş.</p>
+                <a href="/admin/yazar/yazar/add/" class="btn">İlk Yazarı Ekle</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Üniversite Kütüphanesi — Tüm hakları saklıdır.</p>
+    </footer>
+</body>
+</html>

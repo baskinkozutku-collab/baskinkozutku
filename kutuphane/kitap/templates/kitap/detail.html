@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ kitap.kitap_adi }} — Üniversite Kütüphanesi</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'kitap/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📚 Üniversite Kütüphanesi</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'kitap_listesi' %}" class="active">Kitaplar</a></li>
+            <li><a href="{% url 'yazar_listesi' %}">Yazarlar</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <a href="{% url 'kitap_listesi' %}" class="back-link">← Kitap Listesine Dön</a>
+
+        <div class="detail-wrapper">
+            <div class="detail-cover">
+                {% if kitap.kapak_resmi %}
+                    <img src="{{ kitap.kapak_resmi.url }}" alt="{{ kitap.kitap_adi }}" class="cover-img">
+                {% else %}
+                    <div class="cover-placeholder">📖</div>
+                {% endif %}
+            </div>
+
+            <div class="detail-info">
+                <h1 class="detail-title">{{ kitap.kitap_adi }}</h1>
+
+                <div class="info-table">
+                    <div class="info-row">
+                        <span class="info-label">Yayın Tarihi</span>
+                        <span class="info-value">{{ kitap.yayin_tarihi|date:"d F Y" }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Sayfa Sayısı</span>
+                        <span class="info-value">{{ kitap.sayfa_sayisi }} sayfa</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Açıklama</h2>
+                    <p class="detail-description">{{ kitap.aciklama }}</p>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="{% url 'kitap_listesi' %}" class="btn btn-secondary">← Listeye Dön</a>
+                    <a href="/admin/kitap/kitap/{{ kitap.id }}/change/" class="btn">Düzenle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Üniversite Kütüphanesi — Tüm hakları saklıdır.</p>
+    </footer>
+</body>
+</html>

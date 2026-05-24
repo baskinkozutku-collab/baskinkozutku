@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ yazar.ad_soyad }} — Üniversite Kütüphanesi</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'yazar/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📚 Üniversite Kütüphanesi</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'kitap_listesi' %}">Kitaplar</a></li>
+            <li><a href="{% url 'yazar_listesi' %}" class="active">Yazarlar</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <a href="{% url 'yazar_listesi' %}" class="back-link">← Yazar Listesine Dön</a>
+
+        <div class="detail-wrapper">
+            <div class="detail-cover">
+                <div class="author-avatar-large">{{ yazar.ad_soyad|first }}</div>
+            </div>
+
+            <div class="detail-info">
+                <h1 class="detail-title">{{ yazar.ad_soyad }}</h1>
+
+                <div class="info-table">
+                    <div class="info-row">
+                        <span class="info-label">Ülke</span>
+                        <span class="info-value">🌍 {{ yazar.ulke }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Doğum Tarihi</span>
+                        <span class="info-value">{{ yazar.dogum_tarihi|date:"d F Y" }}</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Biyografi</h2>
+                    <p class="detail-description">{{ yazar.biyografi }}</p>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="{% url 'yazar_listesi' %}" class="btn btn-secondary">← Listeye Dön</a>
+                    <a href="/admin/yazar/yazar/{{ yazar.id }}/change/" class="btn">Düzenle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Üniversite Kütüphanesi — Tüm hakları saklıdır.</p>
+    </footer>
+</body>
+</html>
